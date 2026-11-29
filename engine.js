@@ -389,7 +389,7 @@ box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;gap:8px;t
 @media (max-width:640px){.sk-hint{display:none}.sk-caption{font-size:16px}}
 `;
 /* ───────────── 主程序 ───────────── */
-function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false } = {}) {
+function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, productId } = {}) {
   let destroyed = false, viewHold = false;
   const lifecycle = new AbortController();
   let raf = 0, last = null, camK = 1, easing = false, inFrame = false;
@@ -676,6 +676,13 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false }
   const bX = hasShell ? btn('透视', 'X', () => { xrayT = xrayT ? 0 : 1; syncButtons(); }) : null;
   const bL = labeled.length ? btn('标注', 'L', () => { labelMode = (labelMode + 1) % 3; syncButtons(); }) : null;
   const bE = hasExplode ? btn('一键爆炸', 'E', () => { setExplosion(expT>0?0:1); }) : null;
+  if (productId) {
+    for (const [button, name] of [[bX, 'xray'], [bE, 'explode']]) {
+      if (!button) continue;
+      button.dataset.umamiEvent = name;
+      button.dataset.umamiEventProductId = productId;
+    }
+  }
   btn('复位视角', 'R', () => resetView());
   const bMode = pbs.length ? btn('模式', 'M', () => setMode(mode === 'buttons' ? 'auto' : 'buttons')) : null;
   const bReset = pbs.length ? btn('重来', '', () => setMode('buttons')) : null;
@@ -1954,7 +1961,7 @@ export function defineModel(makeScene, { id, figure, explodeOffsets = {}, ink, .
 
   function mount(host) {
     const scene = createScene();
-    const ctl = mountScene(host, scene, options);
+    const ctl = mountScene(host, scene, { ...options, productId: id });
     ctl.view(scene.view || {});
     ctl.play(false);
     return ctl;
