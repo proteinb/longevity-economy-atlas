@@ -4,6 +4,7 @@ import {createContext,runInContext} from 'node:vm';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {resolve,dirname} from 'node:path';
+import {modelFontCharacters} from './model-font-characters.mjs';
 const ids=['care-bed','smart-toilet','smoke-alarm','accessible-shower'];const read=p=>readFileSync(p,'utf8');
 const geometry=s=>JSON.stringify(s.parts.map(({id,parent,mesh:{v,f},at,rot,scale,anchor})=>({id,parent,v,f,at,rot,scale,anchor})));
 const runtime=read('engine.js').replace(/^/gm,'  ');
@@ -54,6 +55,12 @@ assert(oxygenModel.flows.some(flow=>flow.id==='o2A'));
 assert.match(oxygenModel.readout(.15), /氧浓度/);
 assert(read('models/oxygen-concentrator.js').includes(oxygenSource.makeScene.toString()));
 const products=JSON.parse(read('content/products.json'));
+const fontCharacters=new Set(read('fonts/characters.txt'));
+for (const [id, characters] of await modelFontCharacters(products.map(p=>p.id))) {
+  const missing=[...characters].filter(c=>/\p{Script=Han}/u.test(c)&&!fontCharacters.has(c));
+  assert.equal(missing.length,0,`${id}: fonts/characters.txt 缺少 ${missing.join('')}`);
+}
+
 for(const p of products.find(p=>p.id==='oxygen-concentrator').points) {
  assert(oxygenModel.parts.some(part=>part.id===p.part));
  assert(oxygenModel.steps[p.step-1]);

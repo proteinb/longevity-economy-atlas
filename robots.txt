@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /model-source/
+Disallow: /scripts/
+Disallow: /docs/
+Disallow: /licenses/
+Disallow: /product.html
+
+Sitemap: https://www.agingbuy.com/sitemap.xml

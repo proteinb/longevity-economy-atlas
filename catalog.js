@@ -57,6 +57,11 @@ export const products=[
       }
     ],
     "path": "/care-bed.html",
+    "seo": {
+      "title": "护理床交互图解：从床板到推杆，看懂一张床的动作。 · AgingBuy",
+      "description": "从床板到推杆，看懂一张床的动作。给准备了解电动护理床的家庭与照护者。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括动作如何传递、手控是否好理解、护栏与清洁细节。",
+      "canonical": "https://www.agingbuy.com/care-bed.html"
+    },
     "stepNames": [
       "踩刹车",
       "升床",
@@ -125,6 +130,11 @@ export const products=[
       }
     ],
     "path": "/figures/smart-toilet.html",
+    "seo": {
+      "title": "智能马桶交互图解：从开盖到冲水，沿着水路看一次日常。 · AgingBuy",
+      "description": "从开盖到冲水，沿着水路看一次日常。给比较清洗、加热与日常维护功能的家庭。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括水路与维护、加热与温控、座圈与操作。",
+      "canonical": "https://www.agingbuy.com/figures/smart-toilet.html"
+    },
     "stepNames": [
       "靠近 · 开盖 · 座圈加热",
       "坐下 · 除臭",
@@ -192,6 +202,11 @@ export const products=[
       }
     ],
     "path": "/figures/smoke-alarm.html",
+    "seo": {
+      "title": "烟雾报警器交互图解：烟进入，光散射，信号如何变成提示。 · AgingBuy",
+      "description": "烟进入，光散射，信号如何变成提示。给希望理解光电烟感原理与维护入口的家庭。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括看懂光室、电池与自检、辨认报警状态。",
+      "canonical": "https://www.agingbuy.com/figures/smoke-alarm.html"
+    },
     "stepNames": [
       "待机",
       "烟往上走",
@@ -259,6 +274,11 @@ export const products=[
       }
     ],
     "path": "/figures/accessible-shower.html",
+    "seo": {
+      "title": "无障碍淋浴间交互图解：从入口到淋浴，读懂空间与动作的关系。 · AgingBuy",
+      "description": "从入口到淋浴，读懂空间与动作的关系。给规划居家卫浴改造的家庭与设计沟通者。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括入口与回转、浴凳与支撑、冷热水与排水。",
+      "canonical": "https://www.agingbuy.com/figures/accessible-shower.html"
+    },
     "stepNames": [
       "平进平出",
       "原地回转",
@@ -365,6 +385,11 @@ export const products=[
       ]
     ],
     "path": "/figures/oxygen-concentrator.html",
+    "seo": {
+      "title": "制氧机交互图解：沿着气路，看空气如何经过分子筛、储气罐和流量计。 · AgingBuy",
+      "description": "沿着气路，看空气如何经过分子筛、储气罐和流量计。给想了解家用分子筛制氧机工作原理的使用者和照护者。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括两座分子筛塔怎样交替、气流如何稳压和计量、辨认传感器与报警。",
+      "canonical": "https://www.agingbuy.com/figures/oxygen-concentrator.html"
+    },
     "stepNames": [
       "吸气·过滤·压缩",
       "A 塔吸附出氧",
@@ -457,6 +482,11 @@ export const products=[
       ]
     ],
     "path": "/figures/chess-robot.html",
+    "seo": {
+      "title": "下棋机器人交互图解：从拍照识别到伸臂落子，沿着一回合看懂机器怎么下棋。 · AgingBuy",
+      "description": "从拍照识别到伸臂落子，沿着一回合看懂机器怎么下棋。给想了解棋盘识别、机械臂和夹爪如何协作的读者。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括摄像头从哪里看棋盘、主控板怎样连接识别与落子、夹爪怎样拿起棋子。",
+      "canonical": "https://www.agingbuy.com/figures/chess-robot.html"
+    },
     "stepNames": [
       "你走一步",
       "拍照识别",
@@ -544,6 +574,11 @@ export const products=[
       ]
     ],
     "path": "/figures/hip-exoskeleton.html",
+    "seo": {
+      "title": "髋关节助力外骨骼交互图解：看两侧髋部驱动器如何随步态切换助力，并通过绑带将力传到大腿。 · AgingBuy",
+      "description": "看两侧髋部驱动器如何随步态切换助力，并通过绑带将力传到大腿。给想了解下肢康复设备工作原理的读者和照护者。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括传感器怎样判断步态、助力怎样传到大腿、供电与控制盒在哪里。",
+      "canonical": "https://www.agingbuy.com/figures/hip-exoskeleton.html"
+    },
     "stepNames": [
       "右脚着地：判断相位",
       "右腿后蹬 · 左腿前摆",
@@ -554,3 +589,8 @@ export const products=[
     ]
   }
 ];
+export const homeMetadata={
+  "title": "AgingBuy · 把照护放回生活",
+  "description": "把照护放回生活。用彩绘交互图鉴看懂护理床、智能马桶、烟雾报警器、无障碍淋浴间、制氧机、下棋机器人与髋关节助力外骨骼。",
+  "canonical": "https://www.agingbuy.com/"
+};
