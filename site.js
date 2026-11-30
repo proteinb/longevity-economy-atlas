@@ -1,8 +1,21 @@
 import {trackRoute} from './analytics.js?v=79267d517dbe';
 const revision=new URL(import.meta.url).searchParams.get('v')||'2.1';
-import {products} from './catalog.js?v=fb5bc59badba';
+import {products,homeMetadata} from './catalog.js?v=cfa4aac669dd';
 const main=document.querySelector('main');let controller=null,generation=0,templates=null,saved=null,current=null;
 const homeAnchors=['#figures','#sources','#contact'];
+const description=document.querySelector('meta[name="description"]');
+const canonical=document.querySelector('link[rel="canonical"]');
+const aliasRobots=document.querySelector('meta[name="robots"]');
+function setMetadata(metadata){
+ const alias=location.pathname==='/product.html';
+ document.title=metadata.title;
+ description.content=metadata.description;
+ canonical.href=alias?homeMetadata.canonical:metadata.canonical;
+ if(aliasRobots){
+  if(alias&&!aliasRobots.isConnected)document.head.append(aliasRobots);
+  if(!alias)aliasRobots.remove();
+ }
+}
 const originalHome=location.pathname==='/'||location.pathname.endsWith('/index.html')?main.innerHTML:null;
 function cleanup(){generation++;controller?.destroy();controller=null;saved=null;}
 async function model(p){
@@ -27,28 +40,13 @@ function showAudit(r){document.querySelector('#audit-result').textContent=JSON.s
 async function navigate(p,{history=true}={}){
  cleanup();const ticket=generation;
  if(!templates){const r=await fetch('/detail-templates.json',{cache:'no-cache'});if(!r.ok)throw Error('详情文本不可用');templates=await r.json();}
- if(ticket!==generation)return;main.innerHTML=templates[p.id];document.title=p.name+' · AgingBuy';if(history){window.history.pushState({},'',p.path);trackRoute();main.scrollIntoView({block:'start',behavior:'auto'});}await model(p);
-}
-function loadContactQr(){
- const figure=main.querySelector('[data-contact-qr]');
- if(!figure)return;
- const image=new Image();
- image.alt='微信咨询二维码';
- image.decoding='async';
- image.onload=()=>{
-  if(!figure.isConnected)return;
-  figure.prepend(image);
-  figure.querySelector('figcaption a').href=image.src;
-  figure.hidden=false;
- };
- image.src=figure.dataset.contactQr;
+ if(ticket!==generation)return;main.innerHTML=templates[p.id];if(history){window.history.pushState({},'',p.path);trackRoute();main.scrollIntoView({block:'start',behavior:'auto'});}setMetadata(p.seo);await model(p);
 }
 function restoreHome(){
  cleanup();
  current=null;
  main.innerHTML=originalHome;
- document.title='AgingBuy · 把照护放回生活';
- loadContactQr();
+ setMetadata(homeMetadata);
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
@@ -80,5 +78,4 @@ addEventListener('popstate',()=>{
 addEventListener('pagehide',cleanup);
 addEventListener('pageshow',e=>{if(e.persisted&&current)navigate(current,{history:false}).catch(()=>location.reload());});
 const query=new URLSearchParams(location.search),initial=products.find(p=>p.id===(query.get('item')||document.body.dataset.product));
-if(initial){if(document.body.dataset.product===initial.id&&!query.get('item'))model(initial);else navigate(initial,{history:false}).catch(()=>location.replace(initial.path));}
-else loadContactQr();
+if(initial){if(document.body.dataset.product===initial.id&&!query.get('item')){setMetadata(initial.seo);model(initial);}else navigate(initial,{history:false}).catch(()=>location.replace(initial.path));}

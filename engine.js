@@ -499,7 +499,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   const wrap = el('div', 'sk'); host.appendChild(wrap);const sheet=document.createElement('style');sheet.textContent=CSS+EXTRA_CSS;host.appendChild(sheet);
   const head = el('div', 'sk-head');
   head.appendChild(el('span', 'sk-fig', scene.fig || '图 1'));
-  head.appendChild(el('h1', 'sk-title', scene.title || ''));
+  head.appendChild(el('p', 'sk-title', scene.title || ''));
   if (scene.subtitle) head.appendChild(el('p', 'sk-sub', scene.subtitle));
   wrap.appendChild(head);
   const stage = el('div', 'sk-stage'); stage.tabIndex = 0; stage.setAttribute('role', 'application');
