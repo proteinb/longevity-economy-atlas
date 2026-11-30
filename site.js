@@ -1,3 +1,4 @@
+import {trackRoute} from './analytics.js?v=2c1beec58d49';
 const revision=new URL(import.meta.url).searchParams.get('v')||'2.1';
 import {products} from './catalog.js?v=fb5bc59badba';
 const main=document.querySelector('main');let controller=null,generation=0,templates=null,saved=null,current=null;
@@ -26,7 +27,7 @@ function showAudit(r){document.querySelector('#audit-result').textContent=JSON.s
 async function navigate(p,{history=true}={}){
  cleanup();const ticket=generation;
  if(!templates){const r=await fetch('/detail-templates.json',{cache:'no-cache'});if(!r.ok)throw Error('详情文本不可用');templates=await r.json();}
- if(ticket!==generation)return;main.innerHTML=templates[p.id];document.title=p.name+' · AgingBuy';if(history){window.history.pushState({},'',p.path);main.scrollIntoView({block:'start',behavior:'auto'});}await model(p);
+ if(ticket!==generation)return;main.innerHTML=templates[p.id];document.title=p.name+' · AgingBuy';if(history){window.history.pushState({},'',p.path);trackRoute();main.scrollIntoView({block:'start',behavior:'auto'});}await model(p);
 }
 function loadContactQr(){
  const figure=main.querySelector('[data-contact-qr]');
@@ -37,6 +38,7 @@ function loadContactQr(){
  image.onload=()=>{
   if(!figure.isConnected)return;
   figure.prepend(image);
+  figure.querySelector('figcaption a').href=image.src;
   figure.hidden=false;
  };
  image.src=figure.dataset.contactQr;
@@ -60,14 +62,16 @@ document.addEventListener('click',e=>{
   else cleanup();
   const hash=homeAnchors.includes(a.hash)?a.hash:'';
   history.pushState({},'','/'+hash);
+  trackRoute();
   (hash?document.querySelector(hash):main).scrollIntoView({block:'start',behavior:'auto'});
  }
 });
 addEventListener('popstate',()=>{
  const id=new URLSearchParams(location.search).get('item');
  const p=products.find(p=>p.id===id||p.path===location.pathname);
- if(p)navigate(p,{history:false});
+ if(p){trackRoute();navigate(p,{history:false});}
  else if(originalHome){
+  trackRoute();
   if(current||!main.querySelector('#contact'))restoreHome();
   else cleanup();
   if(homeAnchors.includes(location.hash))document.querySelector(location.hash).scrollIntoView({block:'start'});
