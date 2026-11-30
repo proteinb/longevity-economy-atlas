@@ -1,5 +1,5 @@
 // Public tracking IDs from the two dashboards. Leave either blank to disable it.
-const baiduSiteId = '';
+const baiduSiteId = 'b7406d83c026b4a7841c89e244cd580d';
 const umamiWebsiteId = '';
 
 const enabled = ['agingbuy.com', 'www.agingbuy.com'].includes(location.hostname);

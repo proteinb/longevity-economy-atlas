@@ -1,4 +1,4 @@
-import {trackRoute} from './analytics.js?v=2c1beec58d49';
+import {trackRoute} from './analytics.js?v=79267d517dbe';
 const revision=new URL(import.meta.url).searchParams.get('v')||'2.1';
 import {products} from './catalog.js?v=fb5bc59badba';
 const main=document.querySelector('main');let controller=null,generation=0,templates=null,saved=null,current=null;
