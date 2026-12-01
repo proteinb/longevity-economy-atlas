@@ -587,10 +587,128 @@ export const products=[
       "左腿后蹬 · 右腿前摆",
       "电池 · 安全上限"
     ]
+  },
+  {
+    "id": "wifi-fall-detector",
+    "name": "WIFI 检测老人跌倒传感器装置",
+    "en": "WI-FI FALL DETECTOR",
+    "tag": "居家 · 跌倒提醒",
+    "line": "沿着无线信号，看懂从走动、疑似跌倒到通知家属的过程。",
+    "audience": "给想了解居家跌倒提醒设备的家属和照护人员。",
+    "boundary": "参考索尼中国在进博会展示的无线感知方案。图中的设备位置、信号读数、判断阈值与报警时序均为模拟示意。",
+    "posterStep": 6,
+    "points": [
+      {
+        "title": "发射器和接收器怎样协作",
+        "text": "观察信号直达接收器及从墙面、地面反射的路径，理解人走动为什么会改变信道。",
+        "part": "tx",
+        "step": 1
+      },
+      {
+        "title": "相似动作如何影响判定",
+        "text": "比较走动和跌倒后静止的信号变化。坐下、宠物移动等也可能造成干扰。",
+        "part": "screen",
+        "step": 3
+      },
+      {
+        "title": "告警如何传给照护者",
+        "text": "定位现场提示和家属手机。实际部署要核对通知渠道，并预先约定由谁到场确认。",
+        "part": "phone",
+        "step": 6
+      }
+    ],
+    "cautions": "设备只提供辅助提醒。实际使用前应核对现场覆盖、供电和通知流程，并保留人工照护及应急联系渠道。",
+    "assumptions": [
+      "用单人卫生间场景说明无线信号的直达与反射路径。",
+      "CSI 柱形、跌倒可能性读数和等待时间用于讲解，未经过实机测量。",
+      "动画演示报警和复位过程。实际告警范围取决于设备、安装环境和联络设置。"
+    ],
+    "sources": [
+      {
+        "title": "用户提供的 Wi-Fi 跌倒检测图解",
+        "kind": "原始图解附件",
+        "version": "wifi-fall-detector.html",
+        "date": "2026-12-01 导入",
+        "scope": "部件、浴室布局、动作和模拟读数",
+        "clause": "提取原场景，使用站点共享引擎",
+        "status": "场景示意，实物未核验",
+        "url": null
+      },
+      {
+        "title": "索尼中国 · 进博会无线感知跌倒检测系统发布资料",
+        "kind": "厂商官方发布",
+        "version": "第九届进博会",
+        "date": "2026-11-07",
+        "scope": "无线感知、设备组成和告警方式",
+        "clause": "正文对发射器、接收器、数据处理器及声光、应用通知的介绍",
+        "status": "已核对公开发布内容",
+        "checkedAt": "2026-12-01",
+        "url": "https://www.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/corporate/2026/20261107-2.html"
+      },
+      {
+        "title": "Anti-Fall · 基于 Wi-Fi CSI 的跌倒检测研究",
+        "kind": "研究论文",
+        "version": "arXiv:1507.01057",
+        "date": "2015-07-04",
+        "scope": "研究原型与室内实验",
+        "clause": "摘要对信道相位差、幅度特征及相似动作区分的说明",
+        "status": "已核对摘要，研究结果仅适用于论文实验",
+        "checkedAt": "2026-12-01",
+        "url": "https://arxiv.org/abs/1507.01057"
+      },
+      {
+        "title": "Scaling WiFi Sensing for Ubiquitous Home Monitoring",
+        "kind": "研究预印本",
+        "version": "arXiv:2506.04322v2",
+        "date": "2026-08-27",
+        "scope": "家庭 Wi-Fi 感知部署研究",
+        "clause": "摘要对宠物、机器人和多人环境干扰的描述",
+        "status": "已核对摘要，研究系统与本图解装置各自独立",
+        "checkedAt": "2026-12-01",
+        "url": "https://arxiv.org/abs/2506.04322"
+      }
+    ],
+    "legend": [
+      [
+        "#b5e48c",
+        "无线信号"
+      ],
+      [
+        "#8ac926",
+        "电路／数据处理"
+      ],
+      [
+        "#ff3b3b",
+        "告警"
+      ],
+      [
+        "#e3b8f0",
+        "人体示意"
+      ],
+      [
+        "#4d96ff",
+        "水"
+      ]
+    ],
+    "path": "/figures/wifi-fall-detector.html",
+    "seo": {
+      "title": "WIFI 检测老人跌倒传感器装置交互图解：沿着无线信号，看懂从走动、疑似跌倒到通知家属的过程。 · AgingBuy",
+      "description": "沿着无线信号，看懂从走动、疑似跌倒到通知家属的过程。给想了解居家跌倒提醒设备的家属和照护人员。图解支持旋转和查看部件，可按步骤了解工作原理，并查阅相关资料来源。重点包括发射器和接收器怎样协作、相似动作如何影响判定、告警如何传给照护者。",
+      "canonical": "https://www.agingbuy.com/figures/wifi-fall-detector.html"
+    },
+    "stepNames": [
+      "插电：建立 Wi-Fi 链路",
+      "有人走动",
+      "跌倒瞬间",
+      "躺地不动",
+      "AI 判定",
+      "报警",
+      "人员到场 · 复位"
+    ]
   }
 ];
 export const homeMetadata={
   "title": "AgingBuy · 把照护放回生活",
-  "description": "把照护放回生活。用彩绘交互图鉴看懂护理床、智能马桶、烟雾报警器、无障碍淋浴间、制氧机、下棋机器人与髋关节助力外骨骼。",
+  "description": "把照护放回生活。用彩绘交互图鉴看懂护理床、智能马桶、烟雾报警器、无障碍淋浴间、制氧机、下棋机器人、髋关节助力外骨骼与WIFI 检测老人跌倒传感器装置。",
   "canonical": "https://www.agingbuy.com/"
 };

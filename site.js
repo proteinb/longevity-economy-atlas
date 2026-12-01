@@ -1,6 +1,6 @@
 import {trackRoute} from './analytics.js?v=79267d517dbe';
 const revision=new URL(import.meta.url).searchParams.get('v')||'2.1';
-import {products,homeMetadata} from './catalog.js?v=cfa4aac669dd';
+import {products,homeMetadata} from './catalog.js?v=e21f4b3536b0';
 const main=document.querySelector('main');let controller=null,generation=0,templates=null,saved=null,current=null;
 const homeAnchors=['#figures','#sources','#contact'];
 const description=document.querySelector('meta[name="description"]');
