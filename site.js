@@ -1,6 +1,6 @@
 import {trackRoute} from './analytics.js?v=79267d517dbe';
 const revision=new URL(import.meta.url).searchParams.get('v')||'2.1';
-import {products,homeMetadata} from './catalog.js?v=e21f4b3536b0';
+import {products,homeMetadata} from './catalog.js?v=4393b3c8c980';
 const main=document.querySelector('main');let controller=null,generation=0,templates=null,saved=null,current=null;
 const homeAnchors=['#figures','#sources','#contact'];
 const description=document.querySelector('meta[name="description"]');
@@ -17,6 +17,38 @@ function setMetadata(metadata){
  }
 }
 const originalHome=location.pathname==='/'||location.pathname.endsWith('/index.html')?main.innerHTML:null;
+const visitKey='agingbuy:product-views';
+let views={};
+try{views=JSON.parse(localStorage.getItem(visitKey))||{};}catch{}
+let catalogOrder='popular';
+const catalogIndex=new Map(products.map((product,index)=>[product.id,index]));
+function viewCount(id){
+ const count=views[id];
+ return Number.isSafeInteger(count)&&count>0?count:0;
+}
+function recordProductView(id){
+ views={...views,[id]:Math.min(viewCount(id)+1,Number.MAX_SAFE_INTEGER)};
+ try{localStorage.setItem(visitKey,JSON.stringify(views));}catch{}
+}
+function initCatalogSort(){
+ const control=main.querySelector('#catalog-sort');
+ if(!control)return;
+ const cards=main.querySelector('.cards');
+ function sort(){
+  const items=[...cards.children];
+  items.sort((first,second)=>{
+   const a=first.dataset.catalogItem,b=second.dataset.catalogItem;
+   const order=catalogIndex.get(a)-catalogIndex.get(b);
+   if(catalogOrder==='popular')return viewCount(b)-viewCount(a)||order;
+   return catalogOrder==='newest'?-order:order;
+  });
+  cards.append(...items);
+ }
+ control.value=catalogOrder;
+ control.addEventListener('change',()=>{catalogOrder=control.value;sort();});
+ control.parentElement.hidden=false;
+ sort();
+}
 function cleanup(){generation++;controller?.destroy();controller=null;saved=null;}
 async function model(p){
  const ticket=++generation,host=document.querySelector('#model-host');current=p;host.dataset.item=p.id;
@@ -37,16 +69,17 @@ async function model(p){
  }catch(e){if(ticket!==generation)return;controller?.destroy();controller=null;host.querySelector('#interactive-model')?.remove();const s=host.querySelector('.load-status');s.textContent='交互暂未加载，可继续看静态图与文字。';const retry=document.createElement('button');retry.textContent='重试交互';retry.onclick=()=>location.reload();s.appendChild(retry);host.dataset.error=e.message;}
 }
 function showAudit(r){document.querySelector('#audit-result').textContent=JSON.stringify({...r,notice:'仅限工具覆盖范围，不是实物认证；仍需人工复核。'},null,2);}
-async function navigate(p,{history=true}={}){
+async function navigate(p,{history=true,countView=history}={}){
  cleanup();const ticket=generation;
  if(!templates){const r=await fetch('/detail-templates.json',{cache:'no-cache'});if(!r.ok)throw Error('详情文本不可用');templates=await r.json();}
- if(ticket!==generation)return;main.innerHTML=templates[p.id];if(history){window.history.pushState({},'',p.path);trackRoute();main.scrollIntoView({block:'start',behavior:'auto'});}setMetadata(p.seo);await model(p);
+ if(ticket!==generation)return;main.innerHTML=templates[p.id];if(countView)recordProductView(p.id);if(history){window.history.pushState({},'',p.path);trackRoute();main.scrollIntoView({block:'start',behavior:'auto'});}setMetadata(p.seo);await model(p);
 }
 function restoreHome(){
  cleanup();
  current=null;
  main.innerHTML=originalHome;
  setMetadata(homeMetadata);
+ initCatalogSort();
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
@@ -78,4 +111,5 @@ addEventListener('popstate',()=>{
 addEventListener('pagehide',cleanup);
 addEventListener('pageshow',e=>{if(e.persisted&&current)navigate(current,{history:false}).catch(()=>location.reload());});
 const query=new URLSearchParams(location.search),initial=products.find(p=>p.id===(query.get('item')||document.body.dataset.product));
-if(initial){if(document.body.dataset.product===initial.id&&!query.get('item')){setMetadata(initial.seo);model(initial);}else navigate(initial,{history:false}).catch(()=>location.replace(initial.path));}
+if(initial){if(document.body.dataset.product===initial.id&&!query.get('item')){recordProductView(initial.id);setMetadata(initial.seo);model(initial);}else navigate(initial,{history:false,countView:true}).catch(()=>location.replace(initial.path));}
+else initCatalogSort();
