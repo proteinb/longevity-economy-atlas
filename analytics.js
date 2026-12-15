@@ -41,8 +41,10 @@ document.addEventListener('click', event => {
     ? { location: element.dataset.umamiEventLocation, method: element.dataset.umamiEventMethod }
     : { 'product-id': element.dataset.umamiEventProductId };
 
+  if (name === 'outbound-shop') data.platform = element.dataset.umamiEventPlatform;
+
   if (baiduEnabled) {
-    window._hmt.push(['_trackEvent', name, data.method ?? 'click', data.location ?? data['product-id']]);
+    window._hmt.push(['_trackEvent', name, data.platform ?? data.method ?? 'click', data.location ?? data['product-id']]);
   }
 
   // The Umami document listener sees the shadow host as the click target.

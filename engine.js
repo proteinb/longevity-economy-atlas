@@ -664,8 +664,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   const toastEl = el('div', 'sk-toast'); toastEl.hidden = true; stage.appendChild(toastEl);
   let toastT = 0;
   function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, 2600); }
-  wrap.appendChild(allStatus);
-  const caption = el('div', 'sk-caption'); caption.setAttribute('aria-live', 'polite'); wrap.appendChild(caption);
+  const caption = el('div', 'sk-caption'); caption.setAttribute('aria-live', 'polite');
 
   // 按钮
   const controls = el('div', 'sk-controls'); wrap.appendChild(controls);
@@ -688,11 +687,11 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   const bReset = pbs.length ? btn('重来', '', () => setMode('buttons')) : null;
   const explosionBar=el('div','aging-explosion');const expLabel=el('label','','展开程度');expLabel.htmlFor='explode-range';
   const expRange=el('input');expRange.type='range';expRange.id='explode-range';expRange.min='0';expRange.max='100';expRange.step='1';expRange.value='0';const expOutput=el('output','','0%');expOutput.setAttribute('for','explode-range');
-  if(bE){bE.id='explode';explosionBar.appendChild(bE);}explosionBar.appendChild(expLabel);explosionBar.appendChild(expRange);explosionBar.appendChild(expOutput);wrap.insertBefore(explosionBar,stage);
+  if(bE){bE.id='explode';explosionBar.appendChild(bE);}explosionBar.appendChild(expLabel);explosionBar.appendChild(expRange);explosionBar.appendChild(expOutput);
   const expNote = el('p', 'aging-explosion-note', pbs.length
     ? '概念拆解；展开暂停动作，播放或选步骤先合拢。'
     : '概念拆解 · 非厂商装配图；展开暂停流程，播放先合拢。');
-  wrap.insertBefore(expNote, stage);
+  wrap.append(explosionBar, expNote, allStatus, caption);
   explosionBar.hidden = expNote.hidden = !hasExplode;
   expRange.addEventListener('input', () => setExplosion(Number(expRange.value) / 100, true));
   btn('缩小','',()=>{zoom=clamp(zoom/1.15,.45,3.2);camGoal=null;});btn('放大','',()=>{zoom=clamp(zoom*1.15,.45,3.2);camGoal=null;});
@@ -709,9 +708,14 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     resetView();
     syncButtons();
   });
-  const partPanel=el('section','sk-part-panel');partPanel.setAttribute('aria-label','部件名称');
-  partPanel.appendChild(el('p','sk-part-title','部件名称 · 点编号或名称查看'));
-  const legend = el('ol', 'sk-legend');partPanel.appendChild(legend);wrap.insertBefore(partPanel,stage.nextSibling);
+  const partPanel = el('details', 'sk-part-panel');
+  const legend = el('ol', 'sk-legend');
+  partPanel.append(el('summary', 'sk-part-title', '部件清单 · 点编号或名称查看'), legend);
+  wrap.appendChild(partPanel);
+  const wideViewport = matchMedia('(min-width: 640px)');
+  const syncPanel = () => { partPanel.open = wideViewport.matches; };
+  syncPanel();
+  wideViewport.addEventListener('change', syncPanel, { signal: lifecycle.signal });
   const partName=el('div','sk-part-name','点图中编号，查看中文部件名');partName.setAttribute('role','status');stage.appendChild(partName);
   labeled.forEach((P) => {
     const li = el('li'); const i = el('i', '', String(P.no)); i.style.setProperty('--c', css(mixc(P.base, WHITE, 0.3)));
@@ -1856,7 +1860,7 @@ const EXTRA_CSS = `
       .sk-readout{font:14px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
       .sk-caption{font:15px/1.75 var(--cn)}.sk-step.on,.sk-pbtn.on{box-shadow:2px 2px 0 #394552,inset 0 0 0 1px #394552}
       .sk-part-name{display:none}.sk-part-panel{display:none}.sk.pins .sk-part-panel{display:block;margin:14px 0 20px}
-      .sk-part-title{font-size:16px;margin:0 0 8px}.sk.pins .sk-part-panel .sk-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;columns:auto;margin:0;font-size:14px}
+      .sk-part-title{cursor:pointer;font-size:16px;padding:10px 0}.sk.pins .sk-part-panel .sk-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;columns:auto;margin:0;font-size:14px}
       .sk-part-panel .sk-legend li{min-height:44px;padding:7px 5px;border:1px solid #d2d8da;white-space:normal;line-height:1.5}
       .sk.compact .sk-part-name{display:block;position:absolute;left:8px;right:8px;top:8px;z-index:2;pointer-events:none;background:#fff9e9;border:1px solid #bbb49d;border-radius:5px;padding:7px 9px;font-size:14px;line-height:1.4}
       .sk.compact .sk-stage{height:460px}.sk.compact .sk-readout{font-size:12px}.sk-hint{font:12px var(--cn)}
@@ -1959,8 +1963,9 @@ export function defineModel(makeScene, { id, figure, explodeOffsets = {}, ink, .
     return scene;
   }
 
-  function mount(host) {
+  function mount(host, { subtitle } = {}) {
     const scene = createScene();
+    if (subtitle !== undefined) scene.subtitle = subtitle;
     const ctl = mountScene(host, scene, { ...options, productId: id });
     ctl.view(scene.view || {});
     ctl.play(false);
