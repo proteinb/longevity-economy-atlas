@@ -803,7 +803,7 @@ export const products=[
   }
 ];
 export const homeMetadata={
-  "title": "AgingBuy · 把照护放回生活",
-  "description": "把照护放回生活。用彩绘交互图鉴看懂护理床、智能马桶、烟雾报警器、无障碍淋浴间、制氧机、下棋机器人、髋关节助力外骨骼、WIFI 检测老人跌倒传感器装置与楼梯升降椅。",
+  "title": "AgingBuy · 适老产品交互图鉴，把照护放回生活",
+  "description": "适老产品交互图鉴。用彩绘交互图鉴看懂护理床、智能马桶、烟雾报警器、无障碍淋浴间、制氧机、下棋机器人、髋关节助力外骨骼、WIFI 检测老人跌倒传感器装置与楼梯升降椅。",
   "canonical": "https://www.agingbuy.com/"
 };
