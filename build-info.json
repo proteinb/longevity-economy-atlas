@@ -1,12 +1,12 @@
 {
   "version": "2.1",
-  "revision": "a05750b0202f2c15",
+  "revision": "8672a50abd8667ff",
   "assets": {
     "analytics.js": "79267d517dbe64a7136d8c7f0f92164a19c58e01329b7dae26b162f193e9bdb1",
     "assets/favicon.svg": "80f4c8d3cda61330fe97aff00fc1649761ecf5767e45dd06ea28e798df959762",
     "assets/agingbuy-wordmark.svg": "f67c03dec4da7948b19e8bd00271fed9cb15fe09fa1f6edd628b325d5766d4c8",
     "site.js": "6229bece0c13991bee970372385ec38cdcaf41abaa5bf50d275336808e1ce4ff",
-    "site.css": "ca2292fbde174a1822bd2eb7d8467994d81be111b03c1f0390806653fc903463",
+    "site.css": "a8f1841a7bc7d15ed05fc3a3fc104b6bdeb3189629d0cea6fdf4fdd04fdcc5b3",
     "catalog.js": "946b0090b04afc0af901e38a4d4b2fac98140755998b73f4f4cebb13e1e3ba66",
     "semantic.js": "15ac94ede097b7555a4eba223895be28fb7d2aced660861a9771c937a7fcb6d0",
     "engine.js": "671dc09fda23b2a860fdf68950e4b87a93353c4aa7628fff32b0d293b27c09dd",
