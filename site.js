@@ -20,7 +20,7 @@ const originalHome=location.pathname==='/'||location.pathname.endsWith('/index.h
 const visitKey='agingbuy:product-views';
 let views={};
 try{views=JSON.parse(localStorage.getItem(visitKey))||{};}catch{}
-let catalogOrder='popular';
+let catalogOrder='newest';
 const catalogIndex=new Map(products.map((product,index)=>[product.id,index]));
 function viewCount(id){
  const count=views[id];
