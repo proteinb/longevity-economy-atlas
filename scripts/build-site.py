@@ -8,8 +8,8 @@ detail_pages=[R/p['path'].lstrip('/') for p in products]
 product_names=[p['name'] for p in products]
 name_list='与'.join(filter(None, ['、'.join(product_names[:-1]), *product_names[-1:]]))
 home_seo={
- 'title':'AgingBuy · 把照护放回生活',
- 'description':f'把照护放回生活。用彩绘交互图鉴看懂{name_list}。',
+ 'title':'AgingBuy · 适老产品交互图鉴，把照护放回生活',
+ 'description':f'适老产品交互图鉴。用彩绘交互图鉴看懂{name_list}。',
  'canonical':origin+'/',
 }
 for p in products:
@@ -21,7 +21,6 @@ for p in products:
  }
 
 count=len(products)
-count_label='零一二三四五六七八九十'[count] if count<=10 else str(count)
 
 node=shutil.which('node') or str(Path.home()/'.local/bin/node')
 names=json.loads(subprocess.check_output([node,'--input-type=module','-e',"const ids=JSON.parse(process.argv[1]);const out={};for(const id of ids){const m=await import('./models/'+id+'.js');out[id]=m.createScene().steps.map(s=>s.name);}console.log(JSON.stringify(out));",json.dumps([p['id'] for p in products])],cwd=R,text=True))
@@ -63,7 +62,7 @@ foot=f'''</main>
 </div><script type="module" src="/site.js?v=2.1"></script></body></html>'''
 def card(p,i):
  return f'''<article class="card" data-catalog-item="{p['id']}"><a class="card-image" href="/product.html?item={p['id']}" data-product="{p['id']}" data-umami-event="open-product" data-umami-event-product-id="{p['id']}"><img src="/cards/{p['id']}.png" alt="{p['name']}固定步骤彩绘模型" width="1000" height="620" loading="lazy"><span class="card-number">FIG. {i+1:02d}</span></a><div class="card-copy"><p class="eyebrow">{p['tag']}</p><h3>{p['name']}</h3><p>{p['line']}</p><a class="button" href="/product.html?item={p['id']}" data-product="{p['id']}" data-umami-event="open-product" data-umami-event-product-id="{p['id']}">透视看看 <span aria-hidden="true">↗</span></a></div></article>'''
-home=f'''<section class="intro"><p class="eyebrow">日常照护 · 共 {count} 件产品图解</p><h1>把照护，<br>放回<span>生活。</span></h1><div><p class="intro-copy">看懂一件产品，<br>从一张会动的图开始。</p><p class="muted">转动 · 透视 · 动手操作</p></div></section><section id="figures" aria-labelledby="figures-title"><div class="section-heading"><h2 id="figures-title">日常照护图鉴</h2><div class="catalog-controls"><p>{count_label}件产品，一次看懂一件。</p><label class="catalog-sort" hidden>排序 <select id="catalog-sort"><option value="popular">热度（本机浏览）</option><option value="newest">最新加入</option><option value="catalog">图鉴顺序</option></select></label></div></div><div class="cards">'''+''.join(card(p,i) for i,p in enumerate(products))+f'''</div></section>'''
+home=f'''<section class="intro"><p class="eyebrow">适老产品图鉴 · 共 {count} 件</p><h1>把照护，<br>放回<span>生活。</span></h1><div><p class="intro-copy">看懂一件适老产品，<br>从一张会动的图开始。</p><p class="muted">转动 · 透视 · 动手操作</p></div></section><section id="figures" aria-labelledby="figures-title"><div class="section-heading"><h2 id="figures-title">适老产品图鉴</h2><div class="catalog-controls"><p>护理床、制氧机、楼梯升降椅……给父母选之前，先看懂它。</p><label class="catalog-sort" hidden>排序 <select id="catalog-sort"><option value="popular">热度（本机浏览）</option><option value="newest">最新加入</option><option value="catalog">图鉴顺序</option></select></label></div></div><div class="cards">'''+''.join(card(p,i) for i,p in enumerate(products))+f'''</div></section>'''
 qr_path='/assets/wechat-qr.png'
 contact_qr = f'''    <figure class="contact-qr">
       <img src="{qr_path}" alt="微信咨询二维码" width="112" height="112" loading="lazy">
