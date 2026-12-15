@@ -1,18 +1,18 @@
 {
   "version": "2.1",
-  "revision": "350b9c381a8908f2",
+  "revision": "a9cd82369ff1f58e",
   "assets": {
     "analytics.js": "79267d517dbe64a7136d8c7f0f92164a19c58e01329b7dae26b162f193e9bdb1",
     "assets/favicon.svg": "80f4c8d3cda61330fe97aff00fc1649761ecf5767e45dd06ea28e798df959762",
     "assets/agingbuy-wordmark.svg": "f67c03dec4da7948b19e8bd00271fed9cb15fe09fa1f6edd628b325d5766d4c8",
-    "site.js": "b58730aa8a32b9773c942c0f4a8430c38957a817fb1b7b9dd2a388ffa24726f8",
-    "site.css": "8c0acf579900d3af11a1b34dcca28d2c689527d2313346e79ab148ca7c8515c0",
-    "catalog.js": "e21f4b3536b08e4077daea3fe0f18e679d7ab08a22cb1e639f9cee5ce74ec675",
+    "site.js": "dc2d869d5a70479d84673e7796d1a3063218956d9ea9d9e05b3e53aa45456665",
+    "site.css": "c7936bb04a5b2174a6769ce395945ceec9ac2ae41a0529375cecfd8d91729876",
+    "catalog.js": "4393b3c8c9806da025e19d7321e58d677027b2d4a83937ca0b9c4a5b128df03a",
     "semantic.js": "15ac94ede097b7555a4eba223895be28fb7d2aced660861a9771c937a7fcb6d0",
     "engine.js": "671dc09fda23b2a860fdf68950e4b87a93353c4aa7628fff32b0d293b27c09dd",
     "motion-renderer.js": "ac23daef6f962332b93195851ecf5925f9b6f749847e2b1f896c6fb1aa90beda",
     "vendor/earcut.js": "83d5b59bc520601bb2dd7401a2f8382a008d8d95e0e6e0fe45759ae4fda1aa56",
-    "detail-templates.json": "8a1a2fbb0f53c3e0c6a552e821f20001e38eedad73dbdc512e3f34d5f3c49664",
+    "detail-templates.json": "28ccf53a246e317dbf340f8b16f6a71e1f2e6e27126372262c38cfbde47d5368",
     "models/accessible-shower.js": "94a7b7d2fd7f3bcf1d08af7335b817713aa288f5dbadc0b491b38a60721e0ae2",
     "models/care-bed.js": "7300474e2a2eaaeac2aaac9005f7b1b59fcfda3e89bea1f69d4b0b17c6c3c9d8",
     "models/chess-robot.js": "118de9248680017811bdfa7248eca61a5733cd18317ce40f064a6e10d456c289",
@@ -20,6 +20,7 @@
     "models/oxygen-concentrator.js": "d3a2ea3c989896dde7fa33f2d0a3444747f70c60cfea7501fce8d22abfc99dd6",
     "models/smart-toilet.js": "511ad497acfb61a5ee5270adbe6511bf983639a5d900e0fe7b78e2898ee1c340",
     "models/smoke-alarm.js": "b5c886f33e569761e8fca59bc989dff40cf87f29c18331fb65de5748d825b679",
+    "models/stairlift.js": "4313c21418f7186ef7faabef0e77973440e274aeff85dd508930bde7f36bbcca",
     "models/wifi-fall-detector.js": "956d77d3bbcb69ab04266f66649c0e5c5c6b62dd5662de52fba5f2e4b538122f",
     "cards/accessible-shower.png": "c3d046ddcbadb346535c6e213600b50fb08f5c9aaf879c96fa4959e3a3f4bafc",
     "cards/care-bed.png": "3cc92f286e4a82bc83ea2bebd5db2f1c51f101b8c99d271d0a8182644bc66d87",
@@ -28,10 +29,11 @@
     "cards/oxygen-concentrator.png": "0dbc95102eb55d7a5ef25307dce0b09461ae34afc84ded5379182aea450f643f",
     "cards/smart-toilet.png": "458a2e8d0d27ae6b91fbd08615a23c1e113bddcbb294dd1941f92717b608b0a3",
     "cards/smoke-alarm.png": "43831ea0e0635cdbfc208d374b3cd385769506849555606f81ff16f6296134cc",
+    "cards/stairlift.png": "3e911f2ba588d410f769bd956f5062d87f0feb04f0e015d32b255d699084af35",
     "cards/wifi-fall-detector.png": "c889a48d5488343753720355934778bf65181aa644a6034fdb981406b903afa7",
-    "fonts/aging-caveat-subset.ttf": "1bcc9b5140db2aa056716f1acc8ca062ef778bef886a24732054df0527c318e9",
-    "fonts/aging-hand-subset.ttf": "c77a0c57828f84a2badcdacc645ff0dc5740a78743a587c1e7054fdab52e0519",
-    "fonts/aging-caveat-subset.woff2": "25951e4383dfe798353212623dc2503a8d387327a7cee2e2f5fc9ff462ac9b7b",
-    "fonts/aging-hand-subset.woff2": "8ab7f8e24b95fa6d7ecc781ab4d73bfd33a9d3a84673de16cb0fb9dd4db15cf2"
+    "fonts/aging-caveat-subset.ttf": "c13cbee77edeb744e69826e6bff74835635f5a29f9accf99cf99302e9cf3124f",
+    "fonts/aging-hand-subset.ttf": "bb063865b528fc4e0fc1f37f61581545b67914f0eed64ea4361df9f66b3ed389",
+    "fonts/aging-caveat-subset.woff2": "a52720ecc9871a5a4813886aa02599c0f5253e7cee0e6515213c035fd9c87dcf",
+    "fonts/aging-hand-subset.woff2": "069be2fd8f150e73c7d563483ef9bac69a9ecc25f767e0fc0a172e061d47a722"
   }
 }
