@@ -1597,7 +1597,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   function layoutLabels(active, anyActive, dt, stepParts) {
     const k = Math.min(1, dt * 12), cols = [[], []], center = cam.cx / dpr, pins = [];
     for (const P of labeled) {
-      const L = P.L, show = P.shown && P.alpha > 0.05 && (labelMode === 0 || (labelMode === 1 && (adaptivePins || active.has(P))));
+      const L = P.L, show = P.shown && P.alpha > 0.05 && (labelMode === 0 || (labelMode === 1 && (active.has(P) || (adaptivePins && !scene.stepPinsOnly))));
       const on = active.has(P);
       L.el.classList.toggle('on', on && !!(api.step >= 0 || pinned === P || hoverPart === P));
       L.el.classList.toggle('dim', anyActive && !on && labelMode === 0);
