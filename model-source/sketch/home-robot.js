@@ -230,6 +230,19 @@ export const makeScene = (S, M) => {
     { name: '洗衣 · 袜子留给你', from: T.shut, to: 1, color: C.water, active: ['drum', 'water', 'washer', 'sock'], view: { yaw: 20, pitch: 20, zoom: 1.6, focus: [-30, 62, 0] },
       text: '滚筒转起来，机器人直起身待命，地上的袜子还在原处。要有心理准备：在 2026 年的展会上，这类机器人做这些动作还很慢，也会抓空。' }
   ];
+  // 先交代移动路线，在手指接触衣物前切到近景。until 与动作共用归一化时间。
+  const mobileViews = [
+    { yaw: 15, pitch: 24, zoom: 1.8, focus: [-100, 65, -8] },
+    { yaw: 157, pitch: 34, zoom: 4.3, focus: [-175, 74, -12],
+      approach: { until: 0.124, yaw: 157, pitch: 27, zoom: 2.05, focus: [-104, 70, -10] } },
+    { yaw: 220, pitch: 36, zoom: 4.4, focus: [-120, 74, -45] },
+    { yaw: 234, pitch: 34, zoom: 4.2, focus: [-45, 74, -45],
+      approach: { until: 0.418, yaw: 234, pitch: 28, zoom: 2.35, focus: [-86, 70, -20] } },
+    { yaw: 14, pitch: 19, zoom: 3.7, focus: [45, 80, 0],
+      approach: { until: 0.578, yaw: 14, pitch: 22, zoom: 2.2, focus: [8, 70, 0] } },
+    { yaw: 24, pitch: 21, zoom: 3.2, focus: [38, 80, 15] },
+    { yaw: 20, pitch: 24, zoom: 2.0, focus: [-15, 62, 0] }
+  ];
   const buttons = [
     { id: 'ask', label: '“把衣服洗了”', steps: [1] },
     { id: 'sofa', label: '收沙发', steps: [2], hint: '还没告诉它要做什么' },
@@ -244,7 +257,7 @@ export const makeScene = (S, M) => {
     manifest: MANIFEST,
     title: '家政机器人：把散落各处的衣服收起来，洗了',
     subtitle: '轮式底盘 + 可俯身的躯干 + 两条 7 自由度手臂 + 五指手 · 结构参考 LG CLOiD 的公开资料，外形为原创示意',
-    view: wide, xray: true, cycle: 80, labels: 'step', stepPinsOnly: true, mode: 'buttons', buttons, order: 'strict',
+    view: wide, mobileViews, xray: true, cycle: 80, labels: 'step', stepPinsOnly: true, mode: 'buttons', buttons, order: 'strict',
     intro: '按下面的按钮，让它把散落的衣服一件件收起来洗。', hint: '拖动旋转 · 点部件看说明 · X 透视 · E 一键爆炸 · M 切换自动循环',
     closeups: [
       { name: 'sofa', focus: [ITEMS[0].at[0], 55, -10], step: 2, at: 0.65, zoom: 4, yaw: -25, pitch: 16 },
