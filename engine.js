@@ -694,7 +694,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   wrap.append(explosionBar, expNote, allStatus, caption);
   explosionBar.hidden = expNote.hidden = !hasExplode;
   expRange.addEventListener('input', () => setExplosion(Number(expRange.value) / 100, true));
-  btn('缩小','',()=>{zoom=clamp(zoom/1.15,.45,3.2);camGoal=null;});btn('放大','',()=>{zoom=clamp(zoom*1.15,.45,3.2);camGoal=null;});
+  btn('缩小','',()=>{zoom=clamp(zoom/1.15,.45,zoomLimit());camGoal=null;});btn('放大','',()=>{zoom=clamp(zoom*1.15,.45,zoomLimit());camGoal=null;});
   btn('复位模型', '', () => {
     cancelAll();
     playing = false;
@@ -738,16 +738,27 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   let mode = pbs.length && scene.mode === 'buttons' ? 'buttons' : 'auto', curSeg = null;
   const done = new Set();
   if (mode === 'buttons') playing = false;            // 按钮模式：等用户按
-  const resetView = () => { viewHold=false; invalidate(); yaw = view0.yaw; pitch = view0.pitch; zoom = view0.zoom; vyaw = vpitch = 0; camGoal = null; };
+  const hasMobileViews = () => compact && !!scene.mobileViews;
+  const resetView = () => {
+    viewHold = false;
+    if (hasMobileViews()) focusGoal = null;
+    yaw = view0.yaw; pitch = view0.pitch; zoom = view0.zoom;
+    vyaw = vpitch = 0; camGoal = null;
+    invalidate();
+  };
+  const zoomLimit = () => hasMobileViews() ? 6 : 3.2;
   const anyViews = (scene.steps || []).some((s) => s.view);
   // 步骤或 animate 里 api.view() 要求的镜头：变化时缓缓转过去；用户一拖就让给用户
   function wantView(si) {if(viewHold)return;
     if (expl > 0 || expT > 0) return;
-    const v = reqView || (steps[si] && steps[si].view) || (anyViews || reqView ? {} : null);
+    // A wider approach shot keeps the robot in frame until it reaches the next object.
+    const shot = hasMobileViews() && scene.mobileViews[si];
+    const mobileView = shot && (u < shot.approach?.until ? shot.approach : shot);
+    const v = reqView || mobileView || (steps[si] && steps[si].view) || (anyViews || reqView ? {} : null);
     if (!v) return;
     const goal = Object.assign({}, view0, v);
     // Automatic close-ups leave a margin for names on compact diagrams. Explicit zoom still works.
-    if (adaptivePins && labelMode !== 2) goal.zoom = Math.min(goal.zoom, 1.75);
+    if (!mobileView && adaptivePins && labelMode !== 2) goal.zoom = Math.min(goal.zoom, 1.75);
     const key = goal.yaw + ',' + goal.pitch + ',' + goal.zoom + ',' + goal.focus;
     if (key !== lastViewKey) { lastViewKey = key; camGoal = goal; focusGoal = goal.focus || null; }
   }
@@ -826,6 +837,11 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     expOutput.textContent = expRange.value + '%';
   }
   function setMode(m) {cancelAll(); expl=expT=0;
+    if (hasMobileViews()) {
+      if (m === 'buttons') resetView();
+      viewHold = m === 'buttons';
+      lastViewKey = '';
+    }
     mode = m; curSeg = null; done.clear(); pinned = null; lastStep = -2;
     if (m === 'buttons') { uAbs = u = 0; playing = false; } else playing = !reduce;
     syncButtons();
@@ -844,6 +860,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     if (mode !== 'buttons') setMode('buttons');
     if (curSeg && !instant) { done.add(curSeg.id); curSeg = null; }
     if (!canPress(b)) { syncButtons(); return false; }
+    if (hasMobileViews()) { viewHold = false; vyaw = vpitch = 0; }
     expl=expT=0;lastViewKey='';pinned = null; lastStep = -2;
     if (instant) { done.add(b.id); uAbs = u = b.to - 1e-4; playing = false; }
     else { curSeg = b; uAbs = u = b.from + 1e-4; playing = true; }
@@ -967,7 +984,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     }
     interaction();
     const p = ptrs.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoom = clamp(zoom0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / (pinch0 || 1), 0.45, 3.2); dragMoved += 10; return; }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoom = clamp(zoom0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / (pinch0 || 1), 0.45, zoomLimit()); dragMoved += 10; return; }
     dragMoved += Math.abs(dx) + Math.abs(dy);
     yaw += dx * 0.45; pitch = clamp(pitch + dy * 0.35, -85, 85); vyaw = dx * 0.45 * 60; vpitch = dy * 0.35 * 60;
   });
@@ -978,7 +995,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', () => { mouse = null; invalidate(); });
   cv.addEventListener('dblclick', resetView);
-  cv.addEventListener('wheel', (e) => { e.preventDefault(); interaction(); zoom = clamp(zoom * Math.exp(-e.deltaY * 0.0012), 0.45, 3.2); }, { passive: false });
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); interaction(); zoom = clamp(zoom * Math.exp(-e.deltaY * 0.0012), 0.45, zoomLimit()); }, { passive: false });
   stage.addEventListener('keydown', (e) => {
     if(e.altKey||e.ctrlKey||e.metaKey)return;const k = e.key.toLowerCase(); let hit = true;
     if (k === ' ') { if (mode === 'buttons' && !curSeg && !playing) toast('按下面的按钮开始'); else togglePlay(); }
@@ -992,7 +1009,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     else if (k === 'arrowleft' && steps.length) { const i = (Math.max(0, stepAt(u)) - 1 + steps.length) % steps.length; setU(steps[i].from + 1e-4); }
     else if (k === 'a') { yaw -= 10; } else if (k === 'd') { yaw += 10; }
     else if (k === 'w') { pitch = clamp(pitch + 8, -85, 85); } else if (k === 's') { pitch = clamp(pitch - 8, -85, 85); }
-    else if (k === '+' || k === '=') zoom = clamp(zoom * 1.15, 0.45, 3.2); else if (k === '-') zoom = clamp(zoom / 1.15, 0.45, 3.2);
+    else if (k === '+' || k === '=') zoom = clamp(zoom * 1.15, 0.45, zoomLimit()); else if (k === '-') zoom = clamp(zoom / 1.15, 0.45, zoomLimit());
     else hit = false;
     if (hit) { e.preventDefault(); syncButtons(); }
   });
