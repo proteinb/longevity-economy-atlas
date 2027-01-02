@@ -467,7 +467,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     for (const v of mesh.v) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], v[c]); mx[c] = Math.max(mx[c], v[c]); }
     const base = rgb(p.color || ORDER[idx % ORDER.length]);
     const P = {
-      def: p, id: p.id || 'p' + idx, idx, mesh, fn, E, cd, vf, seed: hash(idx + 1, 7, 3) * 1e6 | 0,
+      def: p, id: p.id || 'p' + idx, idx, mesh: { ...mesh }, rest: mesh.v, cosT, fn, E, cd, vf, seed: hash(idx + 1, 7, 3) * 1e6 | 0,
       role: p.role || 'part', group: p.group, label: p.label, note: p.note,
       anchor: p.anchor || scl(add(mn, mx), 0.5), center: scl(add(mn, mx), 0.5), rad: vlen(sub(mx, mn)) / 2,
       base, line: mixc(INK, mixc(base, DEEP, 0.55), 0.28),
@@ -892,6 +892,31 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
     if (scene.animate) scene.animate(x, api);
   }
 
+  /* —— 变形网格（布料等）：api.set(id, { verts })，顶点数和面不变，只换位置；法线、折线、中心跟着重算 —— */
+  function deform(P, verts, anchor) {
+    if (P.mesh.v === verts) return;
+    if (verts.length !== P.rest.length) throw new Error(`变形网格「${P.id}」顶点数不一致：${verts.length} / ${P.rest.length}`);
+    P.mesh.v = verts;
+    P.mesh.f.forEach((f, fi) => {
+      P.fn[fi] = norm(newell(verts, f.i));
+      if (!P.faceItems) return;
+      const item = P.faceItems[fi];
+      item.center.fill(0);
+      for (const i of f.i) {
+        for (let k = 0; k < 3; k++) item.center[k] += verts[i][k] / f.i.length;
+      }
+      if (f.i.length > 4 || f.h) item.triangles = null;
+    });
+    P.cd.fill(0);
+    for (const e of P.E) {
+      e.crease = e.f.length !== 2 || dot(P.fn[e.f[0]], P.fn[e.f[1]]) < P.cosT;
+      if (e.crease) { P.cd[e.a]++; P.cd[e.b]++; }
+    }
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    for (const v of verts) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], v[c]); mx[c] = Math.max(mx[c], v[c]); }
+    P.center = scl(add(mn, mx), 0.5); P.rad = vlen(sub(mx, mn)) / 2; P.anchor = anchor || (verts === P.rest && P.def.anchor) || P.center;
+  }
+
   /* —— 世界矩阵 —— */
   function worlds(e) {
     for (const P of order) {
@@ -902,6 +927,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
       P.ex = add(P.parent ? P.parent.ex : [0, 0, 0], scl(d.explode || [0, 0, 0], e));
       if (e) Wm = mul(Tm(scl(d.explode || [0, 0, 0], e)), Wm);
       P.W = Wm; P.pose = ps;
+      deform(P, ps.verts || P.rest, ps.anchor);
       P.alpha = ps.opacity == null ? (d.opacity == null ? 1 : d.opacity) : ps.opacity;
       P.shown = ps.visible !== false && d.visible !== false && (P.parent ? P.parent.shown : true);
     }
@@ -911,7 +937,10 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
   function bounds(e) {
     let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; const pts = [];
     for (let i = 0; i < 8; i++) {
-      runAnim(i / 8); worlds(e);
+      api.sampling = true;
+      runAnim(i / 8);
+      api.sampling = false;
+      worlds(e);
       for (const P of parts) {
         if (P.def.fit === false) continue;
         for (let k = 0; k < P.mesh.v.length; k += Math.max(1, (P.mesh.v.length / 60) | 0)) {
@@ -1276,7 +1305,7 @@ function mountScene(host, scene, { auditGeometry = false, qualifyNotes = false, 
         }
         if (!front && !P.def.double) continue;
         const d = front ? shade : -shade;
-        item.z = cz + (P.def.bias || 0);
+        item.z = cz + (P.pose.bias ?? P.def.bias ?? 0);
         item.tone = d > 0.55 ? 0 : d > 0.1 ? 1 : 2;
         bucket.push(item);
       }

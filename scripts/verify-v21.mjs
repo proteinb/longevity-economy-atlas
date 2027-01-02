@@ -19,6 +19,28 @@ for(const path of modelPaths) {
 }
 assert.equal(sharedImports.size,1);
 
+// Clothes must bend without changing topology or mutating the resting mesh.
+{
+ const robot = (await import('../models/home-robot.js')).createScene();
+ const poseAt = (u, sampling = false) => {
+  const poses = {};
+  robot.animate(u, {sampling, set(id, pose) { poses[id] = pose; }, flow() {}});
+  return poses;
+ };
+ const sample = poseAt(.75, true);
+ for (const [id, u] of [['towel', .199], ['shirt', .326], ['pants', .494]]) {
+  const rest = robot.parts.find(p => p.id === id).mesh.v;
+  assert.equal(sample[id].verts, undefined);
+  const lifted = poseAt(u)[id].verts;
+  assert.equal(lifted.length, rest.length);
+  assert(lifted.flat().every(Number.isFinite));
+  const height = vs => Math.max(...vs.map(v => v[1])) - Math.min(...vs.map(v => v[1]));
+  assert(height(lifted) > height(rest) + 5, id + ' should hang from the gripper');
+  assert.equal(poseAt(0)[id].verts, undefined);
+  assert.deepEqual(poseAt(u)[id].verts, lifted);
+ }
+}
+
 const results=[];
 const baseline=JSON.parse(read('model-source/sketch/baseline.json'));
 for(const id of ids){

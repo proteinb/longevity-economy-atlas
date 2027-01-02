@@ -1,11 +1,11 @@
 @font-face {
   font-family:AgingHand;
-  src:url('/fonts/aging-hand-subset.woff2?v=855682848554') format('woff2');
+  src:url('/fonts/aging-hand-subset.woff2?v=74c9835dbc66') format('woff2');
   font-display:swap;
 }
 @font-face {
   font-family:AgingCaveat;
-  src:url('/fonts/aging-caveat-subset.woff2?v=944a04d9100c') format('woff2');
+  src:url('/fonts/aging-caveat-subset.woff2?v=30ae1dd20b81') format('woff2');
   font-display:swap;
 }
 * {box-sizing:border-box}
